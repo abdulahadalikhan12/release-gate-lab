@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review a candidate agent release against a recorded baseline, slice-level policy, and verifiable evidence.">
+    <title>Release Gate Lab · Agent release review</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23192444'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%23a9c0ff' stroke-width='3'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to report</a>
+    <aside class="sidebar">
+      <a class="identity" href="./"><span aria-hidden="true" class="mark">RG</span><span>Release Gate Lab<span class="identity-detail">Agent evaluation</span></span></a>
+      <nav aria-label="Report">
+        <a aria-current="location" href="#overview">Overview</a>
+        <a href="#slices">Slices</a>
+        <a href="#policy">Policy checks</a>
+        <a href="#receipt">Receipt</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-dot" aria-hidden="true"></span><span>Local evaluation</span>
+        <p>Runs on recorded data in this browser.</p>
+        <a href="https://github.com/abdulahadalikhan12/release-gate-lab">Project repository ↗</a>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="page-header" id="overview">
+        <div>
+          <p class="eyebrow">Offline release evaluation</p>
+          <h1>Review a candidate release</h1>
+          <p class="intro">Compare the same cases across two versions and inspect the checks behind the decision.</p>
+        </div>
+        <div class="actions">
+          <label class="button secondary" for="manifest-file">Import manifest</label>
+          <input id="manifest-file" type="file" accept=".json,application/json" class="visually-hidden">
+          <button class="button primary" id="export" type="button" disabled>Export report</button>
+        </div>
+      </header>
+
+      <section class="input-bar" aria-label="Evaluation input">
+        <div><span class="field-label">Evaluation manifest</span><strong id="current-input">Loading sample…</strong></div>
+        <label for="samples" class="sample-select"><span class="field-label">Load synthetic example</span>
+          <select id="samples">
+            <option value="blocked">Slice regression</option>
+            <option value="pass">Within policy</option>
+          </select>
+        </label>
+      </section>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="report" hidden>
+        <section class="decision" id="headline" aria-labelledby="decision-heading" data-state="pending">
+          <div>
+            <p class="eyebrow">Release decision</p>
+            <h2 id="decision-heading">—</h2>
+            <p id="decision-detail"></p>
+          </div>
+          <div class="decision-meta">
+            <div><span class="field-label">Baseline</span><strong id="baseline">—</strong></div>
+            <div><span class="field-label">Candidate</span><strong id="candidate">—</strong></div>
+          </div>
+        </section>
+
+        <section class="summary-grid" id="summary" aria-label="Report summary"></section>
+
+        <section id="slices" class="panel">
+          <header class="panel-header">
+            <div><h2>Cohort slices</h2><p>Every slice is evaluated against its own thresholds.</p></div>
+          </header>
+          <div class="table-flow"><table>
+            <thead><tr><th scope="col">Slice</th><th scope="col">Decision</th><th scope="col">Coverage</th><th scope="col">Candidate vs baseline</th><th scope="col">Policy checks</th></tr></thead>
+            <tbody id="slice-rows"></tbody>
+          </table></div>
+        </section>
+
+        <section id="policy" class="panel">
+          <header class="panel-header">
+            <div><h2>Policy checks</h2><p>Choose a row to review the actual value and its limit.</p></div>
+            <label class="select-label" for="filter">Show
+              <select id="filter"><option value="all">All checks</option><option value="failed">Failed checks</option><option value="passed">Passed checks</option></select>
+            </label>
+          </header>
+          <ul class="gate-list" id="gates"></ul>
+        </section>
+
+        <section id="receipt" class="panel receipt">
+          <header class="panel-header"><div><h2>Evaluation receipt</h2><p>Record identifiers for this manifest and report.</p></div></header>
+          <dl class="receipt-grid">
+            <div><dt>Manifest SHA-256</dt><dd id="manifest-hash">—</dd></div>
+            <div><dt>Report SHA-256</dt><dd id="report-hash">—</dd></div>
+          </dl>
+          <details class="details"><summary>Data validation details</summary><pre id="validation"></pre></details>
+        </section>
+      </div>
+      <footer>Synthetic examples illustrate policy behavior. A promotion decision applies to the supplied evaluation cohort.</footer>
+    </main>
+  </body>
+</html>

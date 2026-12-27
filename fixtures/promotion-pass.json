@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "release-gate-manifest/v1",
+  "project": {
+    "id": "workflow-cost-release"
+  },
+  "cohort": {
+    "arms": [
+      {
+        "id": "arm-cedar",
+        "version": "1.7.2"
+      },
+      {
+        "id": "arm-cobalt",
+        "version": "1.8.0-rc1"
+      }
+    ],
+    "baselineArmId": "arm-cedar",
+    "candidateArmId": "arm-cobalt"
+  },
+  "scenarios": [
+    {
+      "id": "catalog-lookup",
+      "replicateIds": [
+        "rep-01",
+        "rep-02",
+        "rep-03",
+        "rep-04"
+      ]
+    },
+    {
+      "id": "invoice-summary",
+      "replicateIds": [
+        "rep-01",
+        "rep-02",
+        "rep-03",
+        "rep-04"
+      ]
+    },
+    {
+      "id": "policy-routing",
+      "replicateIds": [
+        "rep-01",
+        "rep-02",
+        "rep-03",
+        "rep-04"
+      ]
+    },
+    {
+      "id": "exception-triage",
+      "replicateIds": [
+        "rep-01",
+        "rep-02",
+        "rep-03",
+        "rep-04"
+      ]
+    }
+  ],
+  "policy": {
+    "minCoverageRate": 0.9,
+    "maxMissingPairs": 2,
+    "maxDuplicatePairs": 0,
+    "maxInvalidTraces": 0,
+    "slices": [
+      {
+        "id": "retrieval-and-summary",
+        "scenarioIds": [
+          "catalog-lookup",
+          "invoice-summary"
+        ],
+        "minCoverageRate": 0.75,
+        "budget": {
+          "maxFailureRate": 0,
+          "maxP95LatencyMs": 800,
+          "maxMeanLatencyRegressionMs": 100,
+          "maxOutcomeRegressionRate": 0,
+          "maxMeanTokens": 500,
+          "maxMeanTokenRegression": 0
+        }
+      },
+      {
+        "id": "routing-and-escalation",
+        "scenarioIds": [
+          "policy-routing",
+          "exception-triage"
+        ],
+        "minCoverageRate": 0.75,
+        "budget": {
+          "maxFailureRate": 0,
+          "maxP95LatencyMs": 950,
+          "maxMeanLatencyRegressionMs": 100,
+          "maxOutcomeRegressionRate": 0,
+          "maxMeanTokens": 600,
+          "maxMeanTokenRegression": 0
+        }
+      }
+    ]
+  },
+  "traces": [
+    {
+      "traceId": "trace-001",
+      "armId": "arm-cedar",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 390,
+        "tokens": 350,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-001",
+        "digest": "sha256:a553b3270a235e0609ea9db4444d1e490e01b35ed02f12062495cee4578c4262"
+      }
+    },
+    {
+      "traceId": "trace-002",
+      "armId": "arm-cobalt",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 366,
+        "tokens": 308,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-002",
+        "digest": "sha256:b99cc48ab5f5c632c5462ff5e268976d9c8dd9655a151be74029a8cb565fa99e"
+      }
+    },
+    {
+      "traceId": "trace-003",
+      "armId": "arm-cedar",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 402,
+        "tokens": 358,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-003",
+        "digest": "sha256:40dab5f197ec9cb36f1c9860eec14a8642137bd293a313a8847529e6e97819ff"
+      }
+    },
+    {
+      "traceId": "trace-004",
+      "armId": "arm-cobalt",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 378,
+        "tokens": 312,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-004",
+        "digest": "sha256:0ed008e1cf2015d6e5883087f87011a9bd510693ec0f351110ea1a2b0b94cdee"
+      }
+    },
+    {
+      "traceId": "trace-005",
+      "armId": "arm-cedar",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 414,
+        "tokens": 366,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-005",
+        "digest": "sha256:1ced9fc62b7fd6885d4701c964e1cdabbd24b878452d0929817face3c9a42de6"
+      }
+    },
+    {
+      "traceId": "trace-006",
+      "armId": "arm-cobalt",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 390,
+        "tokens": 316,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-006",
+        "digest": "sha256:f5953990a108ec014e6283aaa772b5ecb0acbeb25aaa977dd343d41483fd09c9"
+      }
+    },
+    {
+      "traceId": "trace-007",
+      "armId": "arm-cedar",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 426,
+        "tokens": 374,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-007",
+        "digest": "sha256:3153a6ec23b526a4ce2b7101168f2f92dfccbc87c47771d648689aa688c7e285"
+      }
+    },
+    {
+      "traceId": "trace-008",
+      "armId": "arm-cobalt",
+      "scenarioId": "catalog-lookup",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 402,
+        "tokens": 320,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-008",
+        "digest": "sha256:29a78b77e50b9c4bee31fa081225e51483edc74243b1f7959d45baf8a1a55837"
+      }
+    },
+    {
+      "traceId": "trace-009",
+      "armId": "arm-cedar",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 510,
+        "tokens": 470,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-009",
+        "digest": "sha256:3ed170dcf6931ced3e9e2280ef7c320c49db6c08abf6b7c37931f864a7d0b5a0"
+      }
+    },
+    {
+      "traceId": "trace-010",
+      "armId": "arm-cobalt",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 486,
+        "tokens": 428,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-010",
+        "digest": "sha256:5ce8a0dd7d84fdb16b1cb107bd1bc61f4ff6496c27e1ae46a386c4496b79f10f"
+      }
+    },
+    {
+      "traceId": "trace-011",
+      "armId": "arm-cedar",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 522,
+        "tokens": 478,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-011",
+        "digest": "sha256:18dc28ffec7dee565057cb2826450afbc364bd80f4bf55547b2edde9033432e6"
+      }
+    },
+    {
+      "traceId": "trace-012",
+      "armId": "arm-cobalt",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 498,
+        "tokens": 432,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-012",
+        "digest": "sha256:6e1aee23b91144d14572e9c6231f00f32068a48900d63b7d53c068fc8cc9fa85"
+      }
+    },
+    {
+      "traceId": "trace-013",
+      "armId": "arm-cedar",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 534,
+        "tokens": 486,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-013",
+        "digest": "sha256:366bd6d8152d8023f5a218c52cb0b4e3de617a027001d472b5803308a811aa1c"
+      }
+    },
+    {
+      "traceId": "trace-014",
+      "armId": "arm-cobalt",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 510,
+        "tokens": 436,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-014",
+        "digest": "sha256:deff020a8e0e612142e2d73a3f2bfcc01dc340122e79ec22398dd7b174210629"
+      }
+    },
+    {
+      "traceId": "trace-015",
+      "armId": "arm-cedar",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 546,
+        "tokens": 494,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-015",
+        "digest": "sha256:4ea064fbb2c8e326d2656755df54e8942bd458578881a83a60c7201f31733067"
+      }
+    },
+    {
+      "traceId": "trace-016",
+      "armId": "arm-cobalt",
+      "scenarioId": "invoice-summary",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 522,
+        "tokens": 440,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-016",
+        "digest": "sha256:34d1084860aab0e9820715401212c2320596506c9aa0c6cb6fd04765d7953616"
+      }
+    },
+    {
+      "traceId": "trace-017",
+      "armId": "arm-cedar",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 640,
+        "tokens": 430,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-017",
+        "digest": "sha256:ad924a783e878ae953e351ec24bc4b4aa193511f3228adc272e41d9f377e560d"
+      }
+    },
+    {
+      "traceId": "trace-018",
+      "armId": "arm-cobalt",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 616,
+        "tokens": 388,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-018",
+        "digest": "sha256:ff9494e91d12a2b4e1bf0cdaeeeddf06ee62fadbd22b90d717e962714b299839"
+      }
+    },
+    {
+      "traceId": "trace-019",
+      "armId": "arm-cedar",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 652,
+        "tokens": 438,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-019",
+        "digest": "sha256:f3824aa81c69587b6c97046cbe31b0241933d6e4ea57f7aa56a15c3e9592e490"
+      }
+    },
+    {
+      "traceId": "trace-020",
+      "armId": "arm-cobalt",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 628,
+        "tokens": 392,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-020",
+        "digest": "sha256:1f775fc7f4ca4c67923ffabdea26afbdc0371adda7956dd1bd5d4d9eba8e4c1b"
+      }
+    },
+    {
+      "traceId": "trace-021",
+      "armId": "arm-cedar",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 664,
+        "tokens": 446,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-021",
+        "digest": "sha256:e779f2b5bc98d75df0b21610838754e9563b61ec3ab5e8618f53656535420ae3"
+      }
+    },
+    {
+      "traceId": "trace-022",
+      "armId": "arm-cobalt",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 640,
+        "tokens": 396,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-022",
+        "digest": "sha256:2f2c159a0cf2a63cb10bb691615a586db760694a8debc369dcc2c06cc70903b8"
+      }
+    },
+    {
+      "traceId": "trace-023",
+      "armId": "arm-cedar",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 676,
+        "tokens": 454,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-023",
+        "digest": "sha256:b0c8da17b0c215fb56e7a0512eb8d37e05a1a79b322dbe06cff56b5a9e21031a"
+      }
+    },
+    {
+      "traceId": "trace-024",
+      "armId": "arm-cobalt",
+      "scenarioId": "policy-routing",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 652,
+        "tokens": 400,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-024",
+        "digest": "sha256:c07950e58de5b8d69a50df2020d9a83e99be1e5c120ca75b9cee1a6bad32164c"
+      }
+    },
+    {
+      "traceId": "trace-025",
+      "armId": "arm-cedar",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 720,
+        "tokens": 620,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-025",
+        "digest": "sha256:bc5c8e98e0fe2455160b33d86ec28d3287b9124d7e565575f0793fafeef29f7d"
+      }
+    },
+    {
+      "traceId": "trace-026",
+      "armId": "arm-cobalt",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-01",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 696,
+        "tokens": 578,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-026",
+        "digest": "sha256:aec8678e210d2ba191df822ac8f695e5ebb897e41fd02eb9098f9348fb01158e"
+      }
+    },
+    {
+      "traceId": "trace-027",
+      "armId": "arm-cedar",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 732,
+        "tokens": 628,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-027",
+        "digest": "sha256:9fd1bb9a1c58c17bad2e63852b28f3834779e001ea7c066d1bb0c52fdc700e7a"
+      }
+    },
+    {
+      "traceId": "trace-028",
+      "armId": "arm-cobalt",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-02",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 708,
+        "tokens": 582,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-028",
+        "digest": "sha256:0082435ed69ece7ca4c096254a6e3339105effde1db093c4647de8e09edc416e"
+      }
+    },
+    {
+      "traceId": "trace-029",
+      "armId": "arm-cedar",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 744,
+        "tokens": 636,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-029",
+        "digest": "sha256:a5983821010669880c453e653b4f3b62d69a3b5bd0618a337fd4b2a246eaf8b6"
+      }
+    },
+    {
+      "traceId": "trace-030",
+      "armId": "arm-cobalt",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-03",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 720,
+        "tokens": 586,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-030",
+        "digest": "sha256:c52e3c0ced5bcf09eb7c9d5bd9dcf8da2e021497269c8175654a93bf041e3cac"
+      }
+    },
+    {
+      "traceId": "trace-031",
+      "armId": "arm-cedar",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 756,
+        "tokens": 644,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-031",
+        "digest": "sha256:260c69bb3d07680f0a13b40e170e90f47cf6b2a29f6a4465d1188293955180cd"
+      }
+    },
+    {
+      "traceId": "trace-032",
+      "armId": "arm-cobalt",
+      "scenarioId": "exception-triage",
+      "replicateId": "rep-04",
+      "status": "complete",
+      "metrics": {
+        "latencyMs": 732,
+        "tokens": 590,
+        "success": true
+      },
+      "evidence": {
+        "artifactId": "offline-trace/trace-032",
+        "digest": "sha256:c84f2b2bb70f749d3f2a21c91f3a2f0d87709bcdb1a43adcd27b432b719fd3a4"
+      }
+    }
+  ]
+}
