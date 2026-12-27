@@ -4,6 +4,8 @@ Evaluate recorded baseline and candidate traces before promoting an agent releas
 
 [Open the browser demo](https://abdulahadalikhan12.github.io/release-gate-lab/)
 
+![A synthetic release is blocked despite 33.7 fewer tokens on average, because routing uses 73 more tokens and an outcome regresses](docs/portfolio.png)
+
 ![Release Gate Lab workflow](https://img.shields.io/github/actions/workflow/status/abdulahadalikhan12/release-gate-lab/verify.yml?label=verification)
 
 ## Run it
